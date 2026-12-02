@@ -160,11 +160,11 @@ When set, webhooks will be installed on repos when Renovate is enabled.
 The URL of the Renovate Server plus '/webhook'. (e.g. `http://renovate.yourcompany.com:8080/webhook` or `https://1.2.3.4/webhook`)
 Must be accessible to receive incoming calls from the BitBucket Data Center.
 
-** `MEND_RNV_WEBHOOK_BASE_BRANCHES`: Optional: Set to add values to the default base branches list that are considered for webhook evens (default list: `['master', 'main', 'develop']`)
+**`MEND_RNV_WEBHOOK_BASE_BRANCHES`**: Optional: Set to add values to the default base branches list that are considered for webhook evens (default list: `['master', 'main', 'develop']`)
 
-** `MEND_RNV_WEBHOOK_BRANCH_PREFIXES`: Optional: Set to add values to the default Renovate branches list that are considered for webhook evens (default list: `['renovate/']`)
+**`MEND_RNV_WEBHOOK_BRANCH_PREFIXES`**: Optional: Set to add values to the default Renovate branches list that are considered for webhook evens (default list: `['renovate/']`)
 
-** `MEND_RNV_WEBHOOK_DISABLED_REPOS_HANDLING`: allows reduced number of jobs from incoming webhook events by skipping jobs for `disabled` repositories 
+**`MEND_RNV_WEBHOOK_DISABLED_REPOS_HANDLING`**: allows reduced number of jobs from incoming webhook events by skipping jobs for `disabled` repositories 
 
 values:
 - `minimal` (default) when a repository's last run result is `disabled`, only trigger jobs for push/commit webhook event affecting a base branch and include a Renovate config in the list of changed files  
@@ -176,7 +176,13 @@ Notes:
   - wait for `MEND_RNV_CRON_JOB_SCHEDULER_ALL` (it adds jobs for all repositories including `disabled` ones)
   - use `POST /system/v1/jobs/add` to trigger a job
   - use `POST /api/v1/repos/{org}/{repo}/-/jobs/run` to trigger a job
-  
+
+
+**`MEND_RNV_WEBHOOK_REQUEST_FOLLOW_UP`**: Allow the server to request one follow-up run when a supported repository activity from a webhook is enqueued while that repository already has a running job. This is disabled by default.
+ - Multiple accepted requests during a run coalesce into one follow-up.
+ - Existing job priority rules still apply.
+ - Jobs Scheduler still does not request follow-up runs.
+ - Note: Enabled this feature might result in a lot of additional jobs added to the queue
 
 **`MEND_RNV_SYNC_MODE`**: [GitHub only] Performance tuning for the App Sync operation. Set to 'batch' for orgs with very large numbers of repos.
 
@@ -190,7 +196,7 @@ values:
 Defaults to the primary Renovate user PAT when not provided in GitLab config.
 Important: Webhooks will be only installed on repos that the account has at least `Maintainer` access to.
 
-** `MEND_RNV_API_ENABLED`: Optional: Set to 'true' to enable System, Jobs, and Reporting [APIs](./api.md). Defaults to 'false'. (renamed from `MEND_RNV_ADMIN_API_ENABLED`)
+**`MEND_RNV_API_ENABLED`**: Optional: Set to 'true' to enable System, Jobs, and Reporting [APIs](./api.md). Defaults to 'false'. (renamed from `MEND_RNV_ADMIN_API_ENABLED`)
 
 **`MEND_RNV_API_SERVER_SECRET`**: [Required if APIs enabled. Required on Renovate Enterprise Server] Set an API secret. Must match the Worker instances and Admin APIs for communicating with the Server. (renamed from `MEND_RNV_SERVER_API_SECRET`)
 
