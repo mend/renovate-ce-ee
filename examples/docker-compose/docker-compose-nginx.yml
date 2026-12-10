@@ -3,7 +3,7 @@
 ## Note! Requires 'nginx.conf' file (available in 'conf' directory).
 services:
   nginx:
-    image: nginx:1.31.9@sha256:08f354a3b44c422021a5c0f5efb3e27f8f90236b5447d3bac4053f5f50ab6760
+    image: nginx:1.31.11@sha256:cacb487b866d9ff19a3c0080eff3cd5279eb9fdf7cb87a8d7b2a48670c558d05
     restart: always
     volumes:
       - ../conf/nginx.conf:/etc/nginx/nginx.conf:ro
