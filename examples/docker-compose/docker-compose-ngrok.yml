@@ -7,7 +7,7 @@
 
 services:
   ngrok:
-    image: ngrok/ngrok:latest@sha256:14d80d083e5b53145f416bbbd36238336c9de4016c43fd950eb2eb845670583b
+    image: ngrok/ngrok:latest@sha256:5abf1877ad24f0eaca033b3ed5d0247de815972902f9871bdb84506d23f07938
     container_name: ngrok
     command:
       - "http"
