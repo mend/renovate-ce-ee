@@ -1416,6 +1416,52 @@ components:
         - api-request
         - web-ui
         - package-api-request
+    JobRunConfig:
+      oneOf:
+        - $ref: '#/components/schemas/JobRunConfigV1'
+        - $ref: '#/components/schemas/JobRunConfigV2'
+    JobRunConfigV1:
+      type: object
+      additionalProperties: false
+      properties:
+        version:
+          type: integer
+          enum:
+            - 1
+        checkedBranches:
+          type: array
+          items:
+            type: string
+      required:
+        - version
+    JobRunConfigV2:
+      type: object
+      additionalProperties: false
+      properties:
+        version:
+          type: integer
+          enum:
+            - 2
+        checkedBranches:
+          type: array
+          deprecated: true
+          description: Compatibility copy of renovateConfig.checkedBranches for older servers during rolling upgrades.
+          items:
+            type: string
+        renovateConfig:
+          type: object
+          additionalProperties: false
+          properties:
+            checkedBranches:
+              type: array
+              items:
+                type: string
+        requestFollowUp:
+          type: boolean
+          enum:
+            - true
+      required:
+        - version
     JobInfo:
       type: object
       properties:
@@ -1425,6 +1471,8 @@ components:
           type: integer
         reason:
           $ref: '#/components/schemas/JobReason'
+        runConfig:
+          $ref: '#/components/schemas/JobRunConfig'
         queueName:
           type: string
           description: |
@@ -1436,6 +1484,7 @@ components:
         - repository
         - priority
         - reason
+        - runConfig
     RepositorySelection:
       type: string
       enum:
