@@ -11,6 +11,7 @@
         "ghcr.io/mend/renovate-web-server"
       ],
       "minimumGroupSize": 4,
+      "separateMajorMinor": false,
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-(?<prerelease>beta\\d+))?(?<compatibility>-full)?$",
       "automerge": true,
       "bumpVersions": [
