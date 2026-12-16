@@ -86,7 +86,7 @@ extraDeploy: []
 renovateServer:
   image:
     repository: ghcr.io/mend/renovate-ee-server
-    version: 16.0.0-beta1@sha256:85c200a9b5baabb3549aaff535310894ae2ca2b5c02f5c53a3990a4be978b29b
+    version: 16.0.0@sha256:87cfffd5879eb5c79a9abcbe7845e53a165b24d7252570e9aad29db11edd4a9e
     pullPolicy: Always
 
   # Number of renovate-ee-server (for SQLite only 1 replica is allowed)
@@ -428,7 +428,7 @@ renovateServer:
 renovateWorker:
   image:
     repository: ghcr.io/mend/renovate-ee-worker
-    version: 16.0.0-beta1-full@sha256:1883d4a66e10cd615535abee5e3a94cec793fea0bf9fdb6842cf18ff079e4e8d
+    version: 16.0.0-full@sha256:aa99ccb7a9dbbfeeedb352df2e2f03aa72ec07c10f4b5bc57578a1a3c28bb1ae
     pullPolicy: Always
 
   # Optional worker pools. When set, one worker Deployment is created per pool.
@@ -690,7 +690,7 @@ renovateWeb:
 
   image:
     repository: ghcr.io/mend/renovate-web-server
-    version: 16.0.0-beta1@sha256:3084d2d13f53fec08fd406823e39afef436b0212f8c76d89eb3fbdfe5e98ecc5
+    version: 16.0.0@sha256:b25a704e6f7ef0e10baa950a942d450a06c3451ddd20d32fb25d7c814a288af4
     pullPolicy: Always
 
   # Which platform the Web UI connects to. currently supported value: "github"
