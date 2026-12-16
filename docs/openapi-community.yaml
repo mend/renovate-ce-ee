@@ -76,12 +76,13 @@ paths:
         Triggers an immediate repository sync against the platform/server.
         Normally you don't need this endpoint.
         But it can be useful if you think Mend Renovate Self-Hosted's internal state has become out of sync: for example when a new repository is missing.
+        If a sync task is already queued or running, no new task is enqueued and the endpoint responds with `sync task is already running`.
       security:
         - serverApiSecret: []
         - systemApiAllowedUser: []
       responses:
         '200':
-          description: Task enqueued
+          description: 'Task enqueued, or a sync task is already queued or running'
           content:
             application/json:
               schema:
@@ -90,6 +91,9 @@ paths:
                 success:
                   value:
                     message: sync task successfully enqueued
+                alreadyRunning:
+                  value:
+                    message: sync task is already running
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '403':
