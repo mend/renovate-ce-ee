@@ -15,7 +15,7 @@ services:
   ## Renovate Server
   rnv-ee-server:
     # Check latest version here: https://github.com/mend/renovate-ce-ee/pkgs/container/renovate-ee-server
-    image: ghcr.io/mend/renovate-ee-server:16.0.0@sha256:87cfffd5879eb5c79a9abcbe7845e53a165b24d7252570e9aad29db11edd4a9e
+    image: ghcr.io/mend/renovate-ee-server:16.1.0@sha256:75b419ff835f0f86eb173e034a5c7606731d884deb2a89b056b506301bb05776
     deploy:
       replicas: 1 # Define the number of Server containers to run
       # Note: For multiple Server instances, use a network database (eg. Postgres) and a load balancer (eg. nginx)
@@ -57,7 +57,7 @@ services:
   ## Renovate Worker
   rnv-ee-worker:
     # Check latest version here: https://github.com/mend/renovate-ce-ee/pkgs/container/renovate-ee-worker
-    image: ghcr.io/mend/renovate-ee-worker:16.0.0@sha256:3ca5c81cbfcc5a598cac3f10892f7faf89fc1b682dc978dd35664b9cce686ef2
+    image: ghcr.io/mend/renovate-ee-worker:16.1.0@sha256:a61d8875a033045c66faafc3d3f16cd5b68c5cd98f0308e7be7261ce6ad81ffa
     deploy:
       replicas: 2 # Define the number of Worker containers to run
     depends_on:
