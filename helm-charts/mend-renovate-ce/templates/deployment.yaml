@@ -148,7 +148,7 @@ spec:
             - name: MEND_RNV_POSTGRES_IAM_AUTH_ENABLED
               value: "true"
             {{- end }}
-            {{- if and (not .Values.postgresql.iamAuthEnabled) .Values.renovate.existingSecret }}
+            {{- if not .Values.postgresql.iamAuthEnabled }}
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
