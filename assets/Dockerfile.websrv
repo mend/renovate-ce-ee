@@ -1,0 +1,33 @@
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:18f4cc26c9ffa7f20a359298be7deadac5c607c8e03a02b8119f1a5fc2f82c99 AS prod
+
+# Common Release labels
+ARG DESC_LABEL="This Docker image contains proprietary software from Mend.io."
+ARG INFO_URL_LABEL="https://github.com/mend/renovate-ce-ee"
+ARG MAINTAINER_LABEL="Mend.io"
+ARG TITLE_LABEL="Renovate Web Server"
+ARG VENDOR_LABEL="Mend.io (White Source Ltd.)"
+ARG RELEASE_VERSION="0.0.0"
+
+# Empty values are used for overwriting inherited labels.
+# https://github.com/opencontainers/image-spec/blob/main/annotations.md#pre-defined-annotation-keys
+# http://label-schema.org/rc1/#build-time-labels
+LABEL maintainer=${MAINTAINER_LABEL} \
+    org.label-schema.vcs-url="" \
+    org.label-schema.version=${RELEASE_VERSION} \
+    org.opencontainers.image.description=${DESC_LABEL} \
+    org.opencontainers.image.licenses="" \
+    org.opencontainers.image.source="" \
+    org.opencontainers.image.title=${TITLE_LABEL} \
+    org.opencontainers.image.url=${INFO_URL_LABEL} \
+    org.opencontainers.image.vendor=${VENDOR_LABEL} \
+    org.opencontainers.image.version=${RELEASE_VERSION}
+
+# Set by BuildKit from the target platform; the package ships one binary per architecture.
+ARG TARGETARCH
+COPY ./bin/websrv-${TARGETARCH} /usr/local/bin/websrv
+
+EXPOSE 8080
+
+ENTRYPOINT ["/usr/local/bin/websrv"]
+
+USER 1000
