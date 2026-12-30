@@ -16,6 +16,19 @@ entries:
     version: 4.1.0
   mend-renovate-ce:
   - apiVersion: v1
+    appVersion: 16.2.0
+    created: "2026-12-30T09:54:05.252623752Z"
+    description: Mend Renovate Community Edition
+    digest: a07e732780407644b75b7fd1c2b1c249dd33c0657fee6fd6e6fd0106afd1cfa5
+    home: https://github.com/mend/renovate-ce-ee
+    icon: https://app.renovatebot.com/images/logo.png
+    name: mend-renovate-ce
+    sources:
+    - https://github.com/renovatebot/renovate
+    urls:
+    - https://github.com/mend/renovate-ce-ee/releases/download/mend-renovate-ce-16.2.0/mend-renovate-ce-16.2.0.tgz
+    version: 16.2.0
+  - apiVersion: v1
     appVersion: 16.1.0
     created: "2026-12-20T18:06:13.839656163Z"
     description: Mend Renovate Community Edition
@@ -1394,6 +1407,19 @@ entries:
     - https://github.com/mend/renovate-ce-ee/releases/download/mend-renovate-ce-6.1.0/mend-renovate-ce-6.1.0.tgz
     version: 6.1.0
   mend-renovate-enterprise-edition:
+  - apiVersion: v1
+    appVersion: 16.2.0
+    created: "2026-12-30T09:54:05.470107333Z"
+    description: Mend Renovate Enterprise Edition
+    digest: 8cd42c278bab971ebb7aef3189af45203f0180eafd9bc07ca87b4145349e4054
+    home: https://github.com/mend/renovate-ce-ee
+    icon: https://app.renovatebot.com/images/logo.png
+    name: mend-renovate-enterprise-edition
+    sources:
+    - https://github.com/renovatebot/renovate
+    urls:
+    - https://github.com/mend/renovate-ce-ee/releases/download/mend-renovate-enterprise-edition-11.2.0/mend-renovate-enterprise-edition-11.2.0.tgz
+    version: 11.2.0
   - apiVersion: v1
     appVersion: 16.1.0
     created: "2026-12-20T18:06:14.056440641Z"
@@ -2799,4 +2825,4 @@ entries:
     urls:
     - https://github.com/mend/renovate-on-prem/releases/download/whitesource-renovate-3.1.2/whitesource-renovate-3.1.2.tgz
     version: 3.1.2
-generated: "2026-12-20T18:06:14.057143705Z"
+generated: "2026-12-30T09:54:05.470605037Z"
