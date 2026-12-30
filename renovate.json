@@ -40,6 +40,11 @@
       "matchFileNames": ["helm-charts/mend-renovate-ce/values.yaml"],
       "matchPackageNames": ["ghcr.io/mend/renovate-ce"],
       "pinDigests": false
+    },
+    {
+      "description": "Don't update assests",
+      "matchFileNames": ["assets/**"],
+      "enabled": false
     }
   ],
   "ignorePaths": [],
