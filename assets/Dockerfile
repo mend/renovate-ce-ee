@@ -12,7 +12,7 @@ ARG MEND_RNV_RENOVATE_VERSION=45.47.1
 # renovate: datasource=node depName=node
 ARG NODE_VERSION=26.15.1
 
-ARG NODE_IMAGE=node:26.15.1-trixie-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b
+ARG NODE_IMAGE=node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 
 # common root dir
 ARG APP_ROOT=/usr/src/mend
